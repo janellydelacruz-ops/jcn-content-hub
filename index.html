@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JCN Creates — Content Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EE;
+    --warm-white: #FDFCF9;
+    --black: #141210;
+    --charcoal: #2C2825;
+    --taupe: #9C8E82;
+    --sand: #D4C9BB;
+    --blush: #E8D5C4;
+    --sage: #B8C4B1;
+    --rust: #C4602A;
+    --border: #E2DAD0;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–cream);
+color: var(–charcoal);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+min-height: 100vh;
+}
+
+/* ——— SIDEBAR ——— */
+.sidebar {
+position: fixed;
+left: 0; top: 0;
+width: 240px; height: 100vh;
+background: var(–warm-white);
+border-right: 1px solid var(–border);
+display: flex; flex-direction: column;
+padding: 32px 0;
+z-index: 100;
+}
+
+.sidebar-brand {
+padding: 0 24px 28px;
+border-bottom: 1px solid var(–border);
+}
+
+.sidebar-brand .logo-mark {
+font-family: ‘DM Serif Display’, serif;
+font-size: 22px;
+color: var(–black);
+letter-spacing: -0.5px;
+display: block;
+}
+
+.sidebar-brand .logo-sub {
+font-size: 10px;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: var(–taupe);
+margin-top: 3px;
+}
+
+.sidebar-section {
+padding: 20px 24px 8px;
+}
+
+.sidebar-section-label {
+font-size: 9px;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: var(–sand);
+margin-bottom: 10px;
+}
+
+.nav-item {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 8px 10px;
+border-radius: 6px;
+cursor: pointer;
+color: var(–taupe);
+font-size: 13px;
+font-weight: 400;
+transition: all 0.15s;
+text-decoration: none;
+margin-bottom: 1px;
+}
+
+.nav-item:hover, .nav-item.active {
+background: var(–cream);
+color: var(–black);
+}
+
+.nav-item .icon { font-size: 14px; width: 18px; text-align: center; }
+
+.sidebar-footer {
+margin-top: auto;
+padding: 20px 24px;
+border-top: 1px solid var(–border);
+}
+
+.progress-wrap { margin-top: 10px; }
+.progress-label {
+display: flex; justify-content: space-between;
+font-size: 11px; color: var(–taupe);
+margin-bottom: 6px;
+}
+.progress-bar {
+height: 3px;
+background: var(–border);
+border-radius: 10px;
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–rust), #D4845A);
+border-radius: 10px;
+width: 27%;
+transition: width 1s ease;
+}
+
+/* ——— MAIN ——— */
+.main {
+margin-left: 240px;
+min-height: 100vh;
+}
+
+/* ——— TOPBAR ——— */
+.topbar {
+background: var(–warm-white);
+border-bottom: 1px solid var(–border);
+padding: 0 40px;
+height: 56px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 50;
+}
+
+.topbar-breadcrumb {
+font-size: 12px;
+color: var(–taupe);
+display: flex; align-items: center; gap: 6px;
+}
+
+.topbar-breadcrumb span { color: var(–black); font-weight: 500; }
+
+.topbar-right {
+display: flex; align-items: center; gap: 16px;
+}
+
+.btn {
+padding: 7px 16px;
+border-radius: 6px;
+font-size: 12px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 500;
+cursor: pointer;
+border: none;
+transition: all 0.15s;
+letter-spacing: 0.2px;
+}
+
+.btn-outline {
+background: transparent;
+border: 1px solid var(–border);
+color: var(–charcoal);
+}
+
+.btn-outline:hover { border-color: var(–taupe); }
+
+.btn-primary {
+background: var(–black);
+color: var(–cream);
+}
+
+.btn-primary:hover { background: var(–charcoal); }
+
+/* ——— PAGE CONTENT ——— */
+.page { display: none; padding: 48px 40px 80px; }
+.page.active { display: block; animation: fadeIn 0.2s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header {
+margin-bottom: 40px;
+padding-bottom: 32px;
+border-bottom: 1px solid var(–border);
+}
+
+.page-eyebrow {
+font-size: 10px;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: var(–rust);
+margin-bottom: 10px;
+}
+
+.page-title {
+font-family: ‘DM Serif Display’, serif;
+font-size: 36px;
+color: var(–black);
+line-height: 1.1;
+letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+font-size: 14px;
+color: var(–taupe);
+margin-top: 8px;
+max-width: 500px;
+line-height: 1.6;
+}
+
+/* ——— STATS ROW ——— */
+.stats-row {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 16px;
+margin-bottom: 40px;
+}
+
+.stat-card {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 20px 22px;
+}
+
+.stat-card .stat-label {
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–taupe);
+margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+font-family: ‘DM Serif Display’, serif;
+font-size: 28px;
+color: var(–black);
+line-height: 1;
+}
+
+.stat-card .stat-note {
+font-size: 11px;
+color: var(–sage);
+margin-top: 4px;
+}
+
+/* ——— SECTION HEADERS ——— */
+.section-header {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+margin-bottom: 16px;
+}
+
+.section-title {
+font-family: ‘DM Serif Display’, serif;
+font-size: 18px;
+color: var(–black);
+}
+
+.section-link {
+font-size: 11px;
+color: var(–taupe);
+text-decoration: none;
+letter-spacing: 0.5px;
+cursor: pointer;
+}
+
+.section-link:hover { color: var(–rust); }
+
+/* ——— CARDS ——— */
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 14px;
+margin-bottom: 40px;
+}
+
+.card {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 20px;
+cursor: pointer;
+transition: all 0.15s;
+position: relative;
+overflow: hidden;
+}
+
+.card:hover {
+border-color: var(–sand);
+transform: translateY(-1px);
+box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.card-accent {
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+}
+
+.card-accent.rust { background: var(–rust); }
+.card-accent.sage { background: var(–sage); }
+.card-accent.sand { background: var(–sand); }
+.card-accent.blush { background: var(–blush); }
+
+.card-tag {
+display: inline-block;
+font-size: 9px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–taupe);
+background: var(–cream);
+padding: 3px 8px;
+border-radius: 20px;
+margin-bottom: 10px;
+}
+
+.card-title {
+font-size: 14px;
+font-weight: 500;
+color: var(–black);
+line-height: 1.4;
+margin-bottom: 8px;
+}
+
+.card-hook {
+font-size: 12px;
+color: var(–taupe);
+line-height: 1.5;
+font-style: italic;
+font-family: ‘Playfair Display’, serif;
+margin-bottom: 12px;
+}
+
+.card-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 12px;
+padding-top: 12px;
+border-top: 1px solid var(–border);
+}
+
+.status-dot {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+font-size: 11px;
+color: var(–taupe);
+}
+
+.status-dot::before {
+content: ‘’;
+width: 6px; height: 6px;
+border-radius: 50%;
+background: var(–sand);
+}
+
+.status-dot.done::before { background: var(–sage); }
+.status-dot.recording::before { background: var(–rust); }
+.status-dot.editing::before { background: #D4A55A; }
+
+.card-day {
+font-size: 11px;
+color: var(–taupe);
+font-weight: 500;
+}
+
+/* ——— WEEK TABS ——— */
+.week-tabs {
+display: flex;
+gap: 4px;
+margin-bottom: 28px;
+background: var(–warm-white);
+padding: 4px;
+border-radius: 8px;
+border: 1px solid var(–border);
+width: fit-content;
+}
+
+.week-tab {
+padding: 7px 18px;
+border-radius: 5px;
+font-size: 12px;
+font-weight: 500;
+color: var(–taupe);
+cursor: pointer;
+transition: all 0.15s;
+border: none;
+background: none;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+.week-tab.active, .week-tab:hover {
+background: var(–cream);
+color: var(–black);
+}
+
+/* ——— CALENDAR GRID ——— */
+.calendar-header {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 8px;
+margin-bottom: 8px;
+}
+
+.cal-day-label {
+text-align: center;
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–taupe);
+padding: 8px 0;
+}
+
+.calendar-grid {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 8px;
+}
+
+.cal-cell {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 12px;
+min-height: 110px;
+cursor: pointer;
+transition: all 0.15s;
+}
+
+.cal-cell:hover {
+border-color: var(–sand);
+box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.cal-cell-day {
+font-size: 10px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: var(–taupe);
+margin-bottom: 8px;
+}
+
+.cal-pill {
+display: block;
+font-size: 10px;
+padding: 3px 6px;
+border-radius: 4px;
+margin-bottom: 4px;
+line-height: 1.3;
+font-weight: 400;
+}
+
+.cal-pill.video { background: #F0EBE3; color: var(–rust); }
+.cal-pill.carrusel { background: #EBF0E8; color: #5A7A52; }
+.cal-pill.story { background: #E8EBF0; color: #4A5E82; }
+
+/* ——— IDEAS TABLE ——— */
+.ideas-table {
+width: 100%;
+border-collapse: collapse;
+}
+
+.ideas-table th {
+text-align: left;
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–taupe);
+padding: 10px 16px;
+border-bottom: 1px solid var(–border);
+font-weight: 400;
+}
+
+.ideas-table td {
+padding: 14px 16px;
+border-bottom: 1px solid var(–border);
+font-size: 13px;
+color: var(–charcoal);
+vertical-align: top;
+}
+
+.ideas-table tr:last-child td { border-bottom: none; }
+
+.ideas-table tbody tr {
+transition: background 0.1s;
+cursor: pointer;
+}
+
+.ideas-table tbody tr:hover td { background: var(–cream); }
+
+.tag-pill {
+display: inline-block;
+font-size: 10px;
+padding: 3px 10px;
+border-radius: 20px;
+font-weight: 500;
+letter-spacing: 0.3px;
+}
+
+.tag-pill.edu { background: #E8F0E8; color: #4A7A4A; }
+.tag-pill.mental { background: #F0E8E8; color: #7A4A4A; }
+.tag-pill.pos { background: #E8EBF5; color: #4A5280; }
+.tag-pill.psyc { background: #F5EBE8; color: #80524A; }
+.tag-pill.cm { background: #EBF5EB; color: #4A7A52; }
+.tag-pill.com { background: #F5EBF5; color: #7A4A7A; }
+
+/* ——— METRICS ——— */
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+margin-bottom: 40px;
+}
+
+.metric-card {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 24px;
+}
+
+.metric-card-title {
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–taupe);
+margin-bottom: 16px;
+}
+
+.metric-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 10px 0;
+border-bottom: 1px solid var(–border);
+font-size: 13px;
+}
+
+.metric-row:last-child { border-bottom: none; }
+.metric-row .metric-name { color: var(–taupe); }
+.metric-row .metric-val { font-weight: 500; color: var(–black); font-family: ‘DM Serif Display’, serif; font-size: 16px; }
+
+.mini-bar-wrap {
+height: 4px;
+background: var(–border);
+border-radius: 10px;
+overflow: hidden;
+margin-top: 4px;
+}
+
+.mini-bar { height: 100%; background: var(–rust); border-radius: 10px; }
+
+/* ——— PROMPT BOX ——— */
+.prompt-box {
+background: var(–black);
+border-radius: 12px;
+padding: 32px 36px;
+margin-bottom: 32px;
+position: relative;
+overflow: hidden;
+}
+
+.prompt-box::before {
+content: ‘✦’;
+position: absolute;
+top: -10px; right: 20px;
+font-size: 80px;
+color: rgba(255,255,255,0.04);
+}
+
+.prompt-box-label {
+font-size: 9px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: rgba(255,255,255,0.4);
+margin-bottom: 12px;
+}
+
+.prompt-box-title {
+font-family: ‘DM Serif Display’, serif;
+font-size: 22px;
+color: white;
+margin-bottom: 16px;
+}
+
+.prompt-text {
+font-size: 13px;
+color: rgba(255,255,255,0.7);
+line-height: 1.8;
+font-family: ‘DM Sans’, monospace;
+background: rgba(255,255,255,0.05);
+padding: 20px 24px;
+border-radius: 8px;
+border-left: 2px solid var(–rust);
+white-space: pre-line;
+}
+
+.prompt-copy-btn {
+margin-top: 16px;
+background: rgba(255,255,255,0.1);
+color: rgba(255,255,255,0.8);
+border: 1px solid rgba(255,255,255,0.15);
+padding: 8px 18px;
+border-radius: 6px;
+font-size: 12px;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+transition: all 0.15s;
+}
+
+.prompt-copy-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* ——— GUIDE SECTION ——— */
+.guide-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+
+.guide-card {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 22px 24px;
+}
+
+.guide-number {
+font-family: ‘DM Serif Display’, serif;
+font-size: 32px;
+color: var(–border);
+line-height: 1;
+margin-bottom: 10px;
+}
+
+.guide-card-title {
+font-size: 14px;
+font-weight: 500;
+color: var(–black);
+margin-bottom: 6px;
+}
+
+.guide-card-text {
+font-size: 12px;
+color: var(–taupe);
+line-height: 1.6;
+}
+
+/* ——— NOTION SETUP ——— */
+.setup-steps {
+counter-reset: steps;
+}
+
+.setup-step {
+display: flex;
+gap: 20px;
+padding: 20px 0;
+border-bottom: 1px solid var(–border);
+}
+
+.setup-step:last-child { border-bottom: none; }
+
+.step-number {
+width: 28px; height: 28px;
+border-radius: 50%;
+border: 1px solid var(–border);
+display: flex; align-items: center; justify-content: center;
+font-size: 12px;
+color: var(–taupe);
+flex-shrink: 0;
+font-weight: 500;
+}
+
+.step-content { flex: 1; }
+
+.step-title {
+font-size: 14px;
+font-weight: 500;
+color: var(–black);
+margin-bottom: 5px;
+}
+
+.step-desc {
+font-size: 12px;
+color: var(–taupe);
+line-height: 1.6;
+}
+
+.step-desc code {
+background: var(–cream);
+padding: 1px 6px;
+border-radius: 3px;
+font-size: 11px;
+color: var(–rust);
+font-family: monospace;
+}
+
+/* ——— WEEK 1 OVERVIEW ——— */
+.week-overview {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 10px;
+overflow: hidden;
+margin-bottom: 40px;
+}
+
+.week-overview-header {
+padding: 20px 24px;
+border-bottom: 1px solid var(–border);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.week-overview-title {
+font-family: ‘DM Serif Display’, serif;
+font-size: 16px;
+color: var(–black);
+}
+
+.week-badge {
+font-size: 10px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: var(–rust);
+background: rgba(196,96,42,0.08);
+padding: 4px 10px;
+border-radius: 20px;
+}
+
+.day-row {
+display: grid;
+grid-template-columns: 90px 1fr 1fr 80px;
+gap: 0;
+border-bottom: 1px solid var(–border);
+align-items: stretch;
+}
+
+.day-row:last-child { border-bottom: none; }
+
+.day-row > * {
+padding: 14px 18px;
+border-right: 1px solid var(–border);
+font-size: 12px;
+}
+
+.day-row > *:last-child { border-right: none; }
+
+.day-name {
+font-weight: 500;
+color: var(–charcoal);
+font-size: 11px;
+letter-spacing: 1px;
+text-transform: uppercase;
+display: flex;
+align-items: center;
+}
+
+.day-pilar {
+color: var(–taupe);
+font-style: italic;
+font-family: ‘Playfair Display’, serif;
+display: flex; align-items: center;
+}
+
+.day-video {
+color: var(–charcoal);
+font-size: 12px;
+display: flex; align-items: center;
+}
+
+.day-status {
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* ——— MODAL ——— */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.4);
+z-index: 200;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+background: var(–warm-white);
+border-radius: 12px;
+max-width: 600px;
+width: 100%;
+max-height: 80vh;
+overflow-y: auto;
+border: 1px solid var(–border);
+}
+
+.modal-header {
+padding: 24px 28px;
+border-bottom: 1px solid var(–border);
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+}
+
+.modal-close {
+background: none;
+border: none;
+cursor: pointer;
+color: var(–taupe);
+font-size: 18px;
+line-height: 1;
+}
+
+.modal-body { padding: 24px 28px; }
+
+.modal-section {
+margin-bottom: 20px;
+}
+
+.modal-section-label {
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–taupe);
+margin-bottom: 8px;
+}
+
+.modal-section-content {
+font-size: 13px;
+color: var(–charcoal);
+line-height: 1.7;
+white-space: pre-line;
+}
+
+.script-block {
+background: var(–cream);
+border-left: 2px solid var(–blush);
+padding: 14px 18px;
+border-radius: 4px;
+font-size: 13px;
+color: var(–charcoal);
+line-height: 2;
+font-style: italic;
+font-family: ‘Playfair Display’, serif;
+}
+
+/* ——— EMPTY STATE ——— */
+.empty-state {
+text-align: center;
+padding: 60px 40px;
+color: var(–taupe);
+}
+
+.empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+.empty-state p { font-size: 13px; }
+
+/* ——— REPURPOSE ——— */
+.repurpose-card {
+background: var(–warm-white);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 22px 24px;
+margin-bottom: 14px;
+}
+
+.repurpose-from {
+font-size: 11px;
+color: var(–taupe);
+letter-spacing: 1px;
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.repurpose-title {
+font-size: 14px;
+font-weight: 500;
+color: var(–black);
+margin-bottom: 14px;
+}
+
+.repurpose-arrows {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.repurpose-arrow {
+display: flex;
+align-items: center;
+gap: 6px;
+background: var(–cream);
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 11px;
+color: var(–charcoal);
+border: 1px solid var(–border);
+}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="logo-mark">JCN Creates</span>
+    <span class="logo-sub">Content Hub</span>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Workspace</div>
+    <a class="nav-item active" onclick="switchPage('dashboard')">
+      <span class="icon">◈</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="switchPage('calendario')">
+      <span class="icon">◻</span> Calendario
+    </a>
+    <a class="nav-item" onclick="switchPage('ideas')">
+      <span class="icon">◇</span> Banco de Ideas
+    </a>
+    <a class="nav-item" onclick="switchPage('metricas')">
+      <span class="icon">◉</span> Métricas
+    </a>
+    <a class="nav-item" onclick="switchPage('repurpose')">
+      <span class="icon">↺</span> Repurposing
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Recursos</div>
+    <a class="nav-item" onclick="switchPage('prompt')">
+      <span class="icon">✦</span> Prompt de IA
+    </a>
+    <a class="nav-item" onclick="switchPage('guia')">
+      <span class="icon">◑</span> Guía Notion
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-section-label" style="margin-bottom:6px">Progreso Mes 1</div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>7 / 28 videos planificados</span>
+        <span>27%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+    <div class="topbar-breadcrumb">
+      JCN Creates &nbsp;/&nbsp; <span id="topbar-title">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline" onclick="switchPage('ideas')">+ Nueva Idea</button>
+      <button class="btn btn-primary">Compartir</button>
+    </div>
+  </div>
+
+  <!-- ══════════ DASHBOARD ══════════ -->
+
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div class="page-eyebrow">Semana en curso</div>
+      <h1 class="page-title">Bienvenida, JCN ✦</h1>
+      <p class="page-subtitle">Tu hub de creación de contenido — Community Manager & Content Creator en formación.</p>
+    </div>
+
+```
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-label">Videos Semana</div>
+    <div class="stat-value">7</div>
+    <div class="stat-note">Semana 1 planificada</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Ideas en Banco</div>
+    <div class="stat-value">28</div>
+    <div class="stat-note">4 semanas listas</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Pilares Activos</div>
+    <div class="stat-value">6</div>
+    <div class="stat-note">Marketing · CM · Creator</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Formatos</div>
+    <div class="stat-value">3</div>
+    <div class="stat-note">Video · Carrusel · Story</div>
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-title">Semana 1 — Vista rápida</div>
+  <span class="section-link" onclick="switchPage('calendario')">Ver calendario completo →</span>
+</div>
+
+<div class="week-overview">
+  <div class="week-overview-header">
+    <div class="week-overview-title">Learn Marketing con enfoque Creator & CM</div>
+    <span class="week-badge">Faceless · Minimalista</span>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Lunes</div>
+    <div class="day-pilar">Learn Marketing</div>
+    <div class="day-video">"Aprender marketing correctamente en 2026"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Martes</div>
+    <div class="day-pilar">Mentalidad</div>
+    <div class="day-video">"El error que cometí al empezar"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Miércoles</div>
+    <div class="day-pilar">Posicionamiento</div>
+    <div class="day-video">"Tu perfil necesita una idea central"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Jueves</div>
+    <div class="day-pilar">Psicología</div>
+    <div class="day-video">"Por qué algunos videos retienen"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Viernes</div>
+    <div class="day-pilar">Amateur vs Estratégico</div>
+    <div class="day-video">"Creador amateur vs creador estratégico"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Sábado</div>
+    <div class="day-pilar">Documentar</div>
+    <div class="day-video">"Documentar tu proceso es una ventaja"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+  <div class="day-row">
+    <div class="day-name">Domingo</div>
+    <div class="day-pilar">Reflexión</div>
+    <div class="day-video">"Lo que aprendí esta semana"</div>
+    <div class="day-status"><span class="status-dot">Pendiente</span></div>
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-title">Videos más próximos</div>
+  <span class="section-link" onclick="switchPage('ideas')">Ver todos →</span>
+</div>
+
+<div class="cards-grid">
+  <div class="card" onclick="openModal('v1')">
+    <div class="card-accent rust"></div>
+    <div class="card-tag">📹 Video · Lunes S1</div>
+    <div class="card-title">"Aprender marketing correctamente en 2026"</div>
+    <div class="card-hook">"Si quieres aprender marketing… no empieces creando contenido."</div>
+    <div class="card-meta">
+      <span class="status-dot">Pendiente</span>
+      <span class="card-day">Lunes</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="openModal('v2')">
+    <div class="card-accent sage"></div>
+    <div class="card-tag">📹 Video · Martes S1</div>
+    <div class="card-title">"El error que cometí al empezar"</div>
+    <div class="card-hook">"Pensé que publicar era suficiente."</div>
+    <div class="card-meta">
+      <span class="status-dot">Pendiente</span>
+      <span class="card-day">Martes</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="openModal('v3')">
+    <div class="card-accent sand"></div>
+    <div class="card-tag">📹 Video · Miércoles S1</div>
+    <div class="card-title">"Tu perfil necesita una idea central"</div>
+    <div class="card-hook">"Si tu mensaje cambia cada semana, no creces."</div>
+    <div class="card-meta">
+      <span class="status-dot">Pendiente</span>
+      <span class="card-day">Miércoles</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ══════════ CALENDARIO ══════════ -->
+
+  <div class="page" id="page-calendario">
+    <div class="page-header">
+      <div class="page-eyebrow">Febrero — Marzo 2025</div>
+      <h1 class="page-title">Calendario Editorial</h1>
+      <p class="page-subtitle">Tu plan de contenido mensual organizado por semana y pilar.</p>
+    </div>
+
+```
+<div class="week-tabs">
+  <button class="week-tab active" onclick="switchWeek(this, 'w1')">Semana 1</button>
+  <button class="week-tab" onclick="switchWeek(this, 'w2')">Semana 2</button>
+  <button class="week-tab" onclick="switchWeek(this, 'w3')">Semana 3</button>
+  <button class="week-tab" onclick="switchWeek(this, 'w4')">Semana 4</button>
+</div>
+
+<div id="week-w1">
+  <div class="calendar-header">
+    <div class="cal-day-label">Lun</div>
+    <div class="cal-day-label">Mar</div>
+    <div class="cal-day-label">Mié</div>
+    <div class="cal-day-label">Jue</div>
+    <div class="cal-day-label">Vie</div>
+    <div class="cal-day-label">Sáb</div>
+    <div class="cal-day-label">Dom</div>
+  </div>
+  <div class="calendar-grid">
+    <div class="cal-cell">
+      <div class="cal-cell-day">Learn Mktg</div>
+      <span class="cal-pill video">🎥 Marketing 2026</span>
+      <span class="cal-pill carrusel">📊 Ruta desde cero</span>
+      <span class="cal-pill story">📲 Encuesta</span>
+    </div>
+    <div class="cal-cell">
+      <div class="cal-cell-day">Mentalidad</div>
+      <span class="cal-pill video">🎥 El error al empezar</span>
+      <span class="cal-pill carrusel">📊 Errores creadores</span>
+      <span class="cal-pill story">📲 ¿Planificas?</span>
+    </div>
+    <div class="cal-cell">
+      <div class="cal-cell-day">Posicionamiento</div>
+      <span class="cal-pill video">🎥 Idea central</span>
+      <span class="cal-pill carrusel">📊 Definir mensaje</span>
+      <span class="cal-pill story">📲 ¿Tienes enfoque?</span>
+    </div>
+    <div class="cal-cell">
+      <div class="cal-cell-day">Psicología</div>
+      <span class="cal-pill video">🎥 Por qué retienen</span>
+      <span class="cal-pill carrusel">📊 Retención</span>
+      <span class="cal-pill story">📲 ¿Qué es retención?</span>
+    </div>
+    <div class="cal-cell">
+      <div class="cal-cell-day">Amateur vs Pro</div>
+      <span class="cal-pill video">🎥 Amateur vs Estratégico</span>
+      <span class="cal-pill carrusel">📊 Tabla comparativa</span>
+      <span class="cal-pill story">📲 ¿Hacerlo profesional?</span>
+    </div>
+    <div class="cal-cell">
+      <div class="cal-cell-day">Documentar</div>
+      <span class="cal-pill video">🎥 Documentar proceso</span>
+      <span class="cal-pill carrusel">📊 Cómo documentar</span>
+      <span class="cal-pill story">📲 Behind the scenes</span>
+    </div>
+    <div class="cal-cell">
+      <div class="cal-cell-day">Reflexión</div>
+      <span class="cal-pill video">🎥 Lo que aprendí</span>
+      <span class="cal-pill carrusel">📊 Recap semanal</span>
+      <span class="cal-pill story">📲 ¿Más contenido?</span>
+    </div>
+  </div>
+</div>
+
+<div id="week-w2" style="display:none">
+  <div class="calendar-header">
+    <div class="cal-day-label">Lun</div><div class="cal-day-label">Mar</div><div class="cal-day-label">Mié</div><div class="cal-day-label">Jue</div><div class="cal-day-label">Vie</div><div class="cal-day-label">Sáb</div><div class="cal-day-label">Dom</div>
+  </div>
+  <div class="calendar-grid">
+    <div class="cal-cell"><div class="cal-cell-day">Hooks</div><span class="cal-pill video">🎥 Si no retiene, empieza aquí</span><span class="cal-pill carrusel">📊 3 hooks que retienen</span><span class="cal-pill story">📲 ¿Guionas hooks?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Ritmo</div><span class="cal-pill video">🎥 El segundo 5 decide todo</span><span class="cal-pill carrusel">📊 Mejorar retención</span><span class="cal-pill story">📲 ¿Editas tus videos?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Guión</div><span class="cal-pill video">🎥 Un video necesita estructura</span><span class="cal-pill carrusel">📊 Plantilla 30 segundos</span><span class="cal-pill story">📲 ¿Improvisas?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Análisis</div><span class="cal-pill video">🎥 Por qué se hizo viral</span><span class="cal-pill carrusel">📊 Checklist viral</span><span class="cal-pill story">📲 ¿Quieres análisis?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Mensaje</div><span class="cal-pill video">🎥 Mensaje &gt; edición</span><span class="cal-pill carrusel">📊 Simplificar mensaje</span><span class="cal-pill story">📲 ¿Tu mensaje es claro?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Estética</div><span class="cal-pill video">🎥 Tu estética comunica</span><span class="cal-pill carrusel">📊 Guía estética</span><span class="cal-pill story">📲 Organizando espacio</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Sistema</div><span class="cal-pill video">🎥 Crear contenido</span><span class="cal-pill carrusel">📊 Semana 2 recap</span><span class="cal-pill story">📲 ¿Te ayudó?</span></div>
+  </div>
+</div>
+
+<div id="week-w3" style="display:none">
+  <div class="calendar-header">
+    <div class="cal-day-label">Lun</div><div class="cal-day-label">Mar</div><div class="cal-day-label">Mié</div><div class="cal-day-label">Jue</div><div class="cal-day-label">Vie</div><div class="cal-day-label">Sáb</div><div class="cal-day-label">Dom</div>
+  </div>
+  <div class="calendar-grid">
+    <div class="cal-cell"><div class="cal-cell-day">Engagement</div><span class="cal-pill video">🎥 Likes ≠ Comunidad</span><span class="cal-pill carrusel">📊 Engagement real</span><span class="cal-pill story">📲 ¿Comentan?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Responder</div><span class="cal-pill video">🎥 No respondas así</span><span class="cal-pill carrusel">📊 Respuestas estratégicas</span><span class="cal-pill story">📲 Caja preguntas</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Conversación</div><span class="cal-pill video">🎥 Si no haces preguntas</span><span class="cal-pill carrusel">📊 Tipos de preguntas</span><span class="cal-pill story">📲 Encuesta A/B</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Audiencia</div><span class="cal-pill video">🎥 Si hablas a todos</span><span class="cal-pill carrusel">📊 Plantilla audiencia</span><span class="cal-pill story">📲 ¿Sabes quién es?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Confianza</div><span class="cal-pill video">🎥 La confianza no se pide</span><span class="cal-pill carrusel">📊 3 pilares confianza</span><span class="cal-pill story">📲 Behind the scenes</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Micro comunidad</div><span class="cal-pill video">🎥 No necesitas miles</span><span class="cal-pill carrusel">📊 Comunidad pequeña</span><span class="cal-pill story">📲 ¿Pequeña o grande?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Reflexión</div><span class="cal-pill video">🎥 Lo que entendí</span><span class="cal-pill carrusel">📊 Recap S3</span><span class="cal-pill story">📲 ¿Más community?</span></div>
+  </div>
+</div>
+
+<div id="week-w4" style="display:none">
+  <div class="calendar-header">
+    <div class="cal-day-label">Lun</div><div class="cal-day-label">Mar</div><div class="cal-day-label">Mié</div><div class="cal-day-label">Jue</div><div class="cal-day-label">Vie</div><div class="cal-day-label">Sáb</div><div class="cal-day-label">Dom</div>
+  </div>
+  <div class="calendar-grid">
+    <div class="cal-cell"><div class="cal-cell-day">Sistema CM</div><span class="cal-pill video">🎥 Sin sistema no eres pro</span><span class="cal-pill carrusel">📊 Sistema básico CM</span><span class="cal-pill story">📲 ¿Sistema o improvisas?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Portafolio</div><span class="cal-pill video">🎥 Portafolio no es álbum</span><span class="cal-pill carrusel">📊 Estructura portafolio</span><span class="cal-pill story">📲 Caso de estudio</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Primer cliente</div><span class="cal-pill video">🎥 Define antes de buscar</span><span class="cal-pill carrusel">📊 Checklist cliente</span><span class="cal-pill story">📲 ¿Cuánto cobrarías?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Pricing</div><span class="cal-pill video">🎥 No cobres por post</span><span class="cal-pill carrusel">📊 Servicio mensual</span><span class="cal-pill story">📲 ¿Post o mensual?</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Comunicación</div><span class="cal-pill video">🎥 CM educa al cliente</span><span class="cal-pill carrusel">📊 Comunicar resultados</span><span class="cal-pill story">📲 Presentando resultados</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Optimización</div><span class="cal-pill video">🎥 Publicar no es suficiente</span><span class="cal-pill carrusel">📊 Sistema mejora semanal</span><span class="cal-pill story">📲 Revisando métricas</span></div>
+    <div class="cal-cell"><div class="cal-cell-day">Mentalidad Pro</div><span class="cal-pill video">🎥 De estudiante a profesional</span><span class="cal-pill carrusel">📊 Hábitos pro</span><span class="cal-pill story">📲 ¿Qué paso te falta?</span></div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ══════════ IDEAS ══════════ -->
+
+  <div class="page" id="page-ideas">
+    <div class="page-header">
+      <div class="page-eyebrow">Contenido planificado</div>
+      <h1 class="page-title">Banco de Ideas</h1>
+      <p class="page-subtitle">Todos tus videos organizados por semana, pilar y estado.</p>
+    </div>
+
+```
+<div style="background:var(--warm-white); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:40px;">
+  <table class="ideas-table">
+    <thead>
+      <tr>
+        <th>Título del video</th>
+        <th>Pilar</th>
+        <th>Semana</th>
+        <th>Estado</th>
+        <th>Hook</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr onclick="openModal('v1')">
+        <td>Aprender marketing correctamente en 2026</td>
+        <td><span class="tag-pill edu">Learn Marketing</span></td>
+        <td>S1 · Lunes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"No empieces por Canva."</td>
+      </tr>
+      <tr onclick="openModal('v2')">
+        <td>El error que cometí al empezar</td>
+        <td><span class="tag-pill mental">Mentalidad</span></td>
+        <td>S1 · Martes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Publicar no es estrategia."</td>
+      </tr>
+      <tr onclick="openModal('v3')">
+        <td>Tu perfil necesita una idea central</td>
+        <td><span class="tag-pill pos">Posicionamiento</span></td>
+        <td>S1 · Miércoles</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Un perfil fuerte repite una idea."</td>
+      </tr>
+      <tr>
+        <td>Por qué algunos videos retienen</td>
+        <td><span class="tag-pill psyc">Psicología</span></td>
+        <td>S1 · Jueves</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"No es suerte."</td>
+      </tr>
+      <tr>
+        <td>Creador amateur vs creador estratégico</td>
+        <td><span class="tag-pill mental">Mentalidad</span></td>
+        <td>S1 · Viernes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"La diferencia no es talento."</td>
+      </tr>
+      <tr>
+        <td>Si tu video no retiene, empieza aquí</td>
+        <td><span class="tag-pill edu">Hooks</span></td>
+        <td>S2 · Lunes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Tu problema no es el algoritmo."</td>
+      </tr>
+      <tr>
+        <td>El segundo 5 decide todo</td>
+        <td><span class="tag-pill edu">Ritmo</span></td>
+        <td>S2 · Martes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Si se van aquí, es tu ritmo."</td>
+      </tr>
+      <tr>
+        <td>Likes no significan comunidad</td>
+        <td><span class="tag-pill cm">Community</span></td>
+        <td>S3 · Lunes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Muchos likes. Cero comunidad."</td>
+      </tr>
+      <tr>
+        <td>Si no tienes sistema, no eres profesional</td>
+        <td><span class="tag-pill cm">Sistema CM</span></td>
+        <td>S4 · Lunes</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Un CM sin sistema no es sostenible."</td>
+      </tr>
+      <tr>
+        <td>No cobres por post</td>
+        <td><span class="tag-pill com">Pricing</span></td>
+        <td>S4 · Jueves</td>
+        <td><span class="status-dot">Pendiente</span></td>
+        <td style="font-style:italic; color:var(--taupe); font-family:'Playfair Display',serif;">"Cobrar por post te limita."</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+  </div>
+
+  <!-- ══════════ MÉTRICAS ══════════ -->
+
+  <div class="page" id="page-metricas">
+    <div class="page-header">
+      <div class="page-eyebrow">Post-publicación</div>
+      <h1 class="page-title">Métricas & Resultados</h1>
+      <p class="page-subtitle">Trackea el rendimiento de cada video. Aquí está el oro de tu aprendizaje.</p>
+    </div>
+
+```
+<div class="empty-state" style="background:var(--warm-white); border:1px solid var(--border); border-radius:10px; margin-bottom:40px;">
+  <div class="empty-icon">◈</div>
+  <p style="font-family:'DM Serif Display',serif; font-size:18px; color:var(--charcoal); margin-bottom:6px;">Aún no hay datos</p>
+  <p>Completa tu primer video y registra aquí las métricas.</p>
+</div>
+
+<div class="section-header">
+  <div class="section-title">Plantilla de seguimiento</div>
+</div>
+
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-card-title">Por cada video registra</div>
+    <div class="metric-row">
+      <span class="metric-name">Views</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Likes</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Comentarios</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Guardados</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Compartidos</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Seguidores ganados</span>
+      <span class="metric-val">—</span>
+    </div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-card-title">Análisis cualitativo</div>
+    <div class="metric-row">
+      <span class="metric-name">Retención estimada</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Mejor pilar del mes</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Tipo de hook ganador</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Video a duplicar</span>
+      <span class="metric-val">—</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Aprendizaje clave</span>
+      <span class="metric-val">—</span>
+    </div>
+  </div>
+</div>
+
+<div class="guide-grid">
+  <div class="guide-card">
+    <div class="guide-number">01</div>
+    <div class="guide-card-title">Métrica estrella: Guardados</div>
+    <div class="guide-card-text">En TikTok los guardados indican que tu contenido tiene valor real. Una tasa de guardados alta significa que estás educando de forma efectiva.</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-number">02</div>
+    <div class="guide-card-title">Métrica de comunidad: Comentarios largos</div>
+    <div class="guide-card-text">Los comentarios de más de 2 palabras son indicadores de conexión real. Cuéntalos cada semana y obsérvalos crecer.</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-number">03</div>
+    <div class="guide-card-title">Regla del 10x</div>
+    <div class="guide-card-text">Cuando un video supere 10x tu promedio de views, analiza qué lo hizo diferente: el hook, el pilar, la duración o el CTA.</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-number">04</div>
+    <div class="guide-card-title">Review semanal (domingo)</div>
+    <div class="guide-card-text">Cada domingo, antes de planificar la semana siguiente, revisa métricas de los últimos 7 videos. 20 minutos que cambian tu estrategia.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ══════════ REPURPOSING ══════════ -->
+
+  <div class="page" id="page-repurpose">
+    <div class="page-header">
+      <div class="page-eyebrow">Multiplica tu contenido</div>
+      <h1 class="page-title">Repurposing</h1>
+      <p class="page-subtitle">Un video → múltiples piezas. Aquí tu sistema de reutilización de contenido.</p>
+    </div>
+
+```
+<div class="section-header">
+  <div class="section-title">Videos listos para repurposear</div>
+</div>
+
+<div class="repurpose-card">
+  <div class="repurpose-from">Video · Semana 1 · Lunes</div>
+  <div class="repurpose-title">"Aprender marketing correctamente en 2026"</div>
+  <div class="repurpose-arrows">
+    <div class="repurpose-arrow">📊 Carrusel con ruta completa</div>
+    <div class="repurpose-arrow">📲 Story con encuesta</div>
+    <div class="repurpose-arrow">📝 Thread de LinkedIn (futuro)</div>
+    <div class="repurpose-arrow">🖼️ Cita visual en fondo beige</div>
+  </div>
+</div>
+
+<div class="repurpose-card">
+  <div class="repurpose-from">Video · Semana 1 · Martes</div>
+  <div class="repurpose-title">"El error que cometí al empezar"</div>
+  <div class="repurpose-arrows">
+    <div class="repurpose-arrow">📊 Carrusel errores frecuentes</div>
+    <div class="repurpose-arrow">📲 Story encuesta planificación</div>
+    <div class="repurpose-arrow">🖼️ Texto "Publicar sin dirección es ruido"</div>
+  </div>
+</div>
+
+<div class="repurpose-card">
+  <div class="repurpose-from">Video · Semana 3 · Lunes</div>
+  <div class="repurpose-title">"Likes no significan comunidad"</div>
+  <div class="repurpose-arrows">
+    <div class="repurpose-arrow">📊 Tabla engagement superficial vs real</div>
+    <div class="repurpose-arrow">📲 Story con sticker "¿Comentan?"</div>
+    <div class="repurpose-arrow">🖼️ Cita "Builds diálogo"</div>
+  </div>
+</div>
+
+<div style="background:var(--warm-white); border:1px solid var(--border); border-radius:10px; padding:24px; margin-top:32px;">
+  <div class="section-title" style="margin-bottom:16px;">Sistema 1 → 3</div>
+  <div style="font-size:13px; color:var(--taupe); line-height:2;">
+    Cada video TikTok genera automáticamente:
+    <br>→ <strong style="color:var(--charcoal);">1 carrusel</strong> con los puntos clave del guión
+    <br>→ <strong style="color:var(--charcoal);">1 story</strong> con encuesta o caja de preguntas
+    <br>→ <strong style="color:var(--charcoal);">1 texto/cita visual</strong> con la frase más poderosa del guión
+    <br><br>
+    28 videos = <strong style="color:var(--rust);">84 piezas de contenido</strong> este mes.
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ══════════ PROMPT ══════════ -->
+
+  <div class="page" id="page-prompt">
+    <div class="page-header">
+      <div class="page-eyebrow">Tu arma secreta</div>
+      <h1 class="page-title">Prompt de IA</h1>
+      <p class="page-subtitle">Personalizado para tu nicho: Community Manager & Content Creator en formación documentando su proceso en TikTok.</p>
+    </div>
+
+```
+<div class="prompt-box">
+  <div class="prompt-box-label">Prompt principal — Generador de ideas</div>
+  <div class="prompt-box-title">Cópialo y úsalo directo en Claude</div>
+  <div class="prompt-text" id="prompt-main">Actúa como un estratega de contenido especializado en TikTok para marcas personales en etapa inicial.
+```
+
+Mi marca personal es sobre Community Management y Content Creation. Estoy aprendiendo y documentando mi progreso en TikTok de forma faceless (sin mostrar cara). Mi audiencia son personas que quieren aprender marketing digital, creación de contenido o comenzar como CM.
+
+Genera 5 ideas de videos con este formato:
+
+1. TÍTULO: Directo, máximo 8 palabras
+1. HOOK (0-3s): Texto en pantalla que genere tensión o curiosidad
+1. GUIÓN: 4-6 líneas cortas, ritmo pausado, cada línea es un pensamiento
+1. SUGERENCIA VISUAL: 4 tomas específicas (plano cenital escritorio, close up libreta, texto en pantalla)
+1. CTA: Una sola acción clara
+1. CATEGORÍA: Educativo / Mentalidad / Posicionamiento / Community / Psicología / Profesionalización
+
+Estética: minimalista, faceless, escritorio beige/blanco, tipografía limpia.
+Prioriza ideas fáciles de grabar sin equipo profesional.</div>
+<button class="prompt-copy-btn" onclick="copyPrompt()">Copiar prompt</button>
+</div>
+
+```
+<div class="section-header">
+  <div class="section-title">Prompts adicionales</div>
+</div>
+
+<div class="guide-grid">
+  <div class="guide-card">
+    <div class="guide-number">✦</div>
+    <div class="guide-card-title">Para generar guión completo</div>
+    <div class="guide-card-text" style="font-size:11px; line-height:1.8;">"Escríbeme el guión completo para TikTok del video: [título]. Debe durar máximo 45 segundos leído en voz alta, tono editorial, líneas cortas, pausas estratégicas. Incluye indicaciones de toma para cada línea."</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-number">✦</div>
+    <div class="guide-card-title">Para analizar un video viral</div>
+    <div class="guide-card-text" style="font-size:11px; line-height:1.8;">"Analiza este video de TikTok y dime: qué hace bien el hook, cómo está estructurado el guión, qué técnica de retención usa y cómo puedo aplicarlo a mi perfil de CM en formación."</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-number">✦</div>
+    <div class="guide-card-title">Para repurposear</div>
+    <div class="guide-card-text" style="font-size:11px; line-height:1.8;">"Tengo este guión de TikTok: [guión]. Transfórmalo en: (1) texto para carrusel de 5 slides, (2) caption para TikTok con hashtags, (3) pregunta para story con sticker de encuesta."</div>
+  </div>
+  <div class="guide-card">
+    <div class="guide-number">✦</div>
+    <div class="guide-card-title">Para reflexión dominical</div>
+    <div class="guide-card-text" style="font-size:11px; line-height:1.8;">"Esta semana publiqué sobre: [temas]. Mis métricas fueron: [datos]. Ayúdame a identificar qué pilar funcionó mejor, qué mejorar en hooks y qué tipo de contenido priorizar la próxima semana."</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ══════════ GUÍA NOTION ══════════ -->
+
+  <div class="page" id="page-guia">
+    <div class="page-header">
+      <div class="page-eyebrow">Setup paso a paso</div>
+      <h1 class="page-title">Cómo replicar esto en Notion</h1>
+      <p class="page-subtitle">Instrucciones detalladas para crear tu workspace exactamente igual en Notion.</p>
+    </div>
+
+```
+<div style="background:var(--warm-white); border:1px solid var(--border); border-radius:10px; padding:28px 32px; margin-bottom:32px;">
+  <div class="setup-steps">
+    <div class="setup-step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <div class="step-title">Crea una página principal: "JCN Creates — Content Hub"</div>
+        <div class="step-desc">En Notion, crea una página nueva. Elige el ícono <code>◈</code>, usa Cover con foto o color sólido beige. Añade el título con fuente <code>Serif</code>.</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <div class="step-title">Crea una Base de Datos: "📅 Calendario Editorial"</div>
+        <div class="step-desc">Tipo: <code>Database — Full Page</code>. Propiedades: Título, Semana (Select), Día (Select), Pilar (Select), Formato (Multi-select: Video/Carrusel/Story), Estado (Status), Fecha publicación (Date), Notas (Text).</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <div class="step-title">Crea la vista "Calendario" y vista "Por Semana"</div>
+        <div class="step-desc">En la misma DB, añade vista <code>Calendar</code> usando la propiedad Fecha. Añade también una vista <code>Board</code> agrupada por Estado: Pendiente → Grabado → Editado → Publicado.</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <div class="step-title">Crea la plantilla interna de cada video</div>
+        <div class="step-desc">Dentro de la DB, crea una <code>Template</code> que tenga: 🎯 Objetivo · 🪝 Hook · 📋 Guión · 🎬 Tomas · 📲 Caption + Hashtags · 📊 Métricas post-publicación.</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <div class="step-title">Crea Base de Datos: "💡 Banco de Ideas"</div>
+        <div class="step-desc">Propiedades: Título, Categoría (Select), Hook (Text), Prioridad (Select: Alta/Media), Estado (Select: Idea → En desarrollo → Lista para grabar), Fecha captura (Date).</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <div class="step-title">Crea Base de Datos: "📊 Métricas"</div>
+        <div class="step-desc">Propiedades: Video (Relation → Calendario), Fecha publicación, Views, Likes, Comentarios, Guardados, Seguidores ganados, Retención (Select), Aprendizaje clave (Text).</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">7</div>
+      <div class="step-content">
+        <div class="step-title">Añade las 4 semanas de contenido</div>
+        <div class="step-desc">Ya tienes todo el contenido en tu documento. Copia cada video al Calendario Editorial. Empieza por Semana 1 y avanza semana a semana conforme publiques.</div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="step-number">8</div>
+      <div class="step-content">
+        <div class="step-title">Estética: Color & Fuentes</div>
+        <div class="step-desc">En Settings de Notion, selecciona <code>Serif</code> como fuente. Para colores de propiedades usa: Lunes=Default, Learn Mktg=Orange, Mentalidad=Brown, Posicionamiento=Blue, Community=Green, CM=Teal.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--black); border-radius:10px; padding:24px 28px; color:white;">
+  <div style="font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:8px;">Tip profesional</div>
+  <div style="font-family:'DM Serif Display',serif; font-size:16px; margin-bottom:8px;">Revisa tu hub cada domingo</div>
+  <div style="font-size:12px; color:rgba(255,255,255,0.6); line-height:1.7;">Dedica 20 minutos cada domingo a: mover estados en el Board, registrar métricas de la semana, capturar nuevas ideas en el Banco, y ajustar el plan de la semana siguiente. Ese ritual es lo que separa a los creadores con sistema de los que improvisan.</div>
+</div>
+```
+
+  </div>
+
+</main>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--taupe); margin-bottom:6px;" id="modal-tag">Video</div>
+        <div style="font-family:'DM Serif Display',serif; font-size:20px; color:var(--black);" id="modal-title">Título</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  const videos = {
+    v1: {
+      tag: '📹 Video · Semana 1 · Lunes · Learn Marketing',
+      title: 'Aprender marketing correctamente en 2026',
+      hook: '"Si quieres aprender marketing… no empieces creando contenido."',
+      script: 'No empieces por Canva.\nNo empieces por tendencias.\nEmpieza por entender comportamiento humano.\nMarketing no es diseño.\nEs psicología aplicada.',
+      tomas: '• Toma 1: Plano cenital escribiendo en libreta: "Marketing = Human Behavior"\n• Toma 2: Close up subrayando libro de psicología\n• Toma 3: Grabación pantalla viendo analytics\n• Toma 4: Texto final: "Estrategia antes que estética."',
+      cta: '"Guárdalo si quieres hacerlo profesional."',
+      hashtags: '#LearnMarketing #Marketing2026 #ContentStrategy #CMenFormación'
+    },
+    v2: {
+      tag: '📹 Video · Semana 1 · Martes · Mentalidad',
+      title: 'El error que cometí al empezar',
+      hook: '"Pensé que publicar era suficiente."',
+      script: 'Publicar no es estrategia.\nPublicar no es posicionamiento.\nPublicar sin dirección es ruido.\nNecesitas intención.',
+      tomas: '• Toma 1: Borrando lista desordenada de ideas\n• Toma 2: Escribiendo nueva estructura organizada\n• Toma 3: Laptop mostrando calendario editorial\n• Toma 4: Texto final: "Sin sistema no hay crecimiento."',
+      cta: '"Evita este error."',
+      hashtags: '#CreatorJourney #ContentStrategy'
+    },
+    v3: {
+      tag: '📹 Video · Semana 1 · Miércoles · Posicionamiento',
+      title: 'Tu perfil necesita una idea central',
+      hook: '"Si tu mensaje cambia cada semana, no creces."',
+      script: 'Un perfil fuerte repite una idea.\nUna especialización.\nUn enfoque claro.\nRepetición crea percepción.',
+      tomas: '• Toma 1: Escribiendo "Idea central"\n• Toma 2: Tachando múltiples ideas\n• Toma 3: Dejando solo una\n• Toma 4: Texto final: "Claridad constante."',
+      cta: '"Define tu idea hoy."',
+      hashtags: '#ContentCreator #PersonalBrand'
+    }
+  };
+
+  function openModal(id) {
+    const v = videos[id];
+    if (!v) return;
+    document.getElementById('modal-tag').textContent = v.tag;
+    document.getElementById('modal-title').textContent = v.title;
+    document.getElementById('modal-body').innerHTML = `
+      <div class="modal-section">
+        <div class="modal-section-label">Hook — 0 a 3 segundos</div>
+        <div class="script-block">${v.hook}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Guión</div>
+        <div class="script-block">${v.script}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Sugerencia de tomas</div>
+        <div class="modal-section-content" style="font-size:12px; white-space:pre-line; line-height:1.8;">${v.tomas}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">CTA</div>
+        <div class="modal-section-content">${v.cta}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Hashtags</div>
+        <div class="modal-section-content" style="color:var(--taupe); font-size:12px;">${v.hashtags}</div>
+      </div>
+      <div class="modal-section" style="margin-bottom:0">
+        <div class="modal-section-label">Estado</div>
+        <select style="padding:8px 12px; border-radius:6px; border:1px solid var(--border); font-family:'DM Sans',sans-serif; font-size:13px; color:var(--charcoal); background:var(--cream); width:100%;">
+          <option>⬜ Pendiente</option>
+          <option>🎬 Grabado</option>
+          <option>✂️ Editado</option>
+          <option>✅ Publicado</option>
+        </select>
+      </div>
+    `;
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modal-overlay')) {
+      document.getElementById('modal-overlay').classList.remove('open');
+    }
+  }
+
+  function switchPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(id)) {
+        n.classList.add('active');
+      }
+    });
+    const titles = { dashboard: 'Dashboard', calendario: 'Calendario Editorial', ideas: 'Banco de Ideas', metricas: 'Métricas', repurpose: 'Repurposing', prompt: 'Prompt de IA', guia: 'Guía Notion' };
+    document.getElementById('topbar-title').textContent = titles[id] || id;
+  }
+
+  function switchWeek(btn, id) {
+    document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['w1','w2','w3','w4'].forEach(w => {
+      const el = document.getElementById('week-' + w);
+      if (el) el.style.display = w === id ? 'block' : 'none';
+    });
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('prompt-main').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.prompt-copy-btn');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar prompt', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
